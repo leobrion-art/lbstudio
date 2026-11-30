@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LB Studio – Authorization</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#15171a,#e9ebee);--mute:light-dark(#5b6068,#a3a9b1);--box:light-dark(#f2f3f5,#1d2024)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 12px}
+code{display:block;background:var(--box);padding:14px;border-radius:8px;overflow-wrap:anywhere;font-size:15px}
+button{margin-top:12px;min-height:44px;padding:0 18px;font:inherit;border-radius:8px;border:1px solid var(--mute);background:var(--box);color:var(--ink);cursor:pointer}
+.m{color:var(--mute);font-size:14px}
+</style></head><body><main>
+<h1 id="t">LB Studio Uploader</h1>
+<p id="msg">This page receives the TikTok authorization for LB Studio Uploader.</p>
+<code id="code" hidden></code>
+<button id="copy" hidden type="button">Copy code</button>
+<p class="m">The code is valid for a few minutes only and is useless without the app's private key.</p>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), err = q.get("error");
+  const t = document.getElementById("t"), msg = document.getElementById("msg"), box = document.getElementById("code"), btn = document.getElementById("copy");
+  if (code) {
+    t.textContent = "Authorization received";
+    msg.textContent = "Copy this code and send it to your bot on Telegram:";
+    box.textContent = code; box.hidden = false; btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(code); btn.textContent = "Copied"; }
+      catch { btn.textContent = "Select the code and copy it"; }
+    });
+  } else if (err) {
+    t.textContent = "Authorization cancelled";
+    msg.textContent = "TikTok returned: " + err + (q.get("error_description") ? " – " + q.get("error_description") : "");
+  }
+}
+</script>
+</main></body></html>
